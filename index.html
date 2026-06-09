@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayne & Light: Ultimate Mind Tracker</title>
+    <style>
+        :root {
+            --bg-dark: #060609;
+            --card-dark: #0f1016;
+            --crimson-red: #991b1b;
+            --neon-blue: #0284c7;
+            --emerald: #059669;
+            --text-light: #f1f5f9;
+            --text-gray: #64748b;
+            --border-color: #222530;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+            border-bottom: 2px solid var(--crimson-red);
+            padding-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            letter-spacing: 4px;
+            margin: 0;
+            background: linear-gradient(90deg, #fff, var(--crimson-red), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .header-desc {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Панель Статуса */
+        .status-panel {
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--crimson-red);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .status-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .xp-counter {
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            font-weight: bold;
+            background: #141b2d;
+            padding: 5px 15px;
+            border-radius: 6px;
+            border: 1px solid #1e293b;
+        }
+
+        /* Сетка Категорий */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 900px) {
+            .sections-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        .column-card {
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+        }
+
+        .column-card.intellect { border-top: 5px solid var(--neon-blue); }
+        .column-card.strategy { border-top: 5px solid var(--emerald); }
+        .column-card.social { border-top: 5px solid var(--crimson-red); }
+
+        .column-header {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        /* Элемент привычки */
+        .habit-block {
+            background: #0a0b0f;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .habit-name {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .habit-quote {
+            font-style: italic;
+            font-size: 0.8rem;
+            color: #f59e0b;
+            margin-bottom: 8px;
+            border-left: 2px solid #f59e0b;
+            padding-left: 6px;
+        }
+
+        .habit-tip {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .action-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed #1e2230;
+            padding-top: 10px;
+        }
+
+        .count-tag {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            background-color: #161925;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .btn-trigger {
+            background: none;
+            border: 1px solid var(--text-gray);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .column-card.intellect .btn-trigger:hover { background-color: var(--neon-blue); border-color: var(--neon-blue); }
+        .column-card.strategy .btn-trigger:hover { background-color: var(--emerald); border-color: var(--emerald); }
+        .column-card.social .btn-trigger:hover { background-color: var(--crimson-red); border-color: var(--crimson-red); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>JAYNE & LIGHT: SYSTEM 2.0</h1>
+        <div class="header-desc">Интегрированные алгоритмы абсолютной продуктивности и психологического превосходства</div>
+    </header>
+
+    <!-- Ментальный Статус -->
+    <div class="status-panel">
+        <div>
+            <div class="status-title">Твой уровень: <span id="rank-display" style="color: #fff;">Загрузка...</span></div>
+            <div style="font-size: 0.8rem; color: var(--text-gray); margin-top: 5px;">Каждое выполненное действие перестраивает нейронные связи твоего разума.</div>
+        </div>
+        <div class="xp-counter" id="xp-display">0 XP</div>
+    </div>
+
+    <!-- Основная Сетка -->
+    <div class="sections-grid">
+        
+        <!-- БЛОК 1: ИНТЕЛЛЕКТ И УЧЕБА -->
+        <div class="column-card intellect">
+            <div class="column-header" style="color: var(--neon-blue);">🧠 Интеллект</div>
+            
+            <!-- Привычка 1 -->
+            <div class="habit-block">
+                <div>
+                    <div class="habit-name">1. Абсолютная Изоляция</div>
+                    <div class="habit-quote">"Внимательность требует пустоты вокруг."</div>
+                    <div class="habit-tip"><b>Совет Лайта:</b> Убери телефон в другую комнату. Включи таймер на 50 минут. Никакого фонового шума. Учись так, словно за твоей спиной стоит Бог Смерти. Сфокусируйся на SAT/IELTS на 100%.</div>
+                </div>
+                <div class="action-area">
+                    <span class="count-tag" id="badge-isolation">0 раз</span>
+                    <button class="btn-trigger" onclick="track('isolation', 15)">+15 XP</button>
+                </div>
+            </div>
+
+            <!-- Привычка 2 -->
+            <div class="habit-block">
+                <div>
+                    <div class="habit-name">2. Чертоги Памяти</div>
+                    <div class="habit-quote">"Память — это комната. Расставь там вещи правильно." — П. Джейн</div>
+                    <div class="habit-tip"><b>Совет Джейна:</b> Не зубри новые английские слова просто так. Привязывай их к ярким визуальным образам в знакомых местах (твоя комната, дорога до лицея). Запоминай структуры предложений через ассоциации.</div>
+                </div>
+                <div class="action-area">
+                    <span class="count-tag" id="badge-memory">0 раз</span>
+                    <button class="btn-trigger" onclick="track('memory', 10)">+10 XP</button>
+                </div>
+            </div>
+
+            <!-- Привычка 3 -->
+            <div class="habit-block">
+                <div>
+                    <div class="habit-name">3. Препарирование Ошибок</div>
+                    <div class="habit-quote">"Если ты проиграл в тактике, найди корень неверного допущения."</div>
+                    <div class="habit-tip"><b>Совет Лайта:</b> Ошибиться в тесте — это подарок. Не закрывай тест, пока не поймешь, ПОЧЕМУ твой мозг выбрал неверный вариант ответа. Разбери логику составителя вопросов до винтиков.</div>
+                </div>
+                <div class="action-area">
+                    <span class="count-tag" id="badge-errors">0 раз</span>
+                    <button class="btn-trigger" onclick="track('errors', 20)">+20 XP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК 2: СТРАТЕГИЯ И ДЕНЬГИ -->
+        <div class="column-card strategy">
+            <div class="column-header" style="color: var(--emerald);">💵 Стратегия</div>
+            
+            <!-- Привычка 4 -->
+            <div class="habit-block">
+                <div>
+                    <div class="habit-name">1. Анализ Систем (Hard Skills)</div>
+                    <div class="habit-quote">"Чтобы контролировать мир, нужно понять, как он устроен."</div>
+                    <div class="habit-tip"><b>Совет Лайта:</b> Посвящай минимум 1 час в день разбору кода, архитектуры чужих проектов или изучению бизнес-моделей. Изучай тренды автоматизации и AI, которые сделают тебя востребованным.</div>
+                </div>
+                <div class="action-area">
+                    <span class="count-tag" id="badge-hardskills">0 раз</span>
+                    <button class="btn-trigger" onclick="track('hardskills', 20)">+20 XP</button>
+                </div>
+            </div>
+
+            <!-- Привычка 5 -->
+            <div class="habit-block">
+                <div>
+                    <div class="habit-name">2. Маскировка Замысла</div>
+                    <div class="habit-quote">"Никогда не показывай свои карты раньше времени." — П. Джейн</div>
+                    <div class="habit-tip"><b>Совет Джейна:</b> Меньше говори о своих планах на заработок и крупных целях. Пусть люди видят только твои результаты. Работай в тишине — это сохраняет внутреннюю ментальную энергию.</div>
+                </div>
+                <div class="action-area">
+                    <span class="count-tag" id="badge-secrecy">0 раз</span>
+                    <button class="btn-trigger" onclick="track('secrecy', 10)">+10 XP</button>
+                </div>
+            </div>
+
+            <!-- Привычка 6 -->
+            <div class="habit-block">
+                <div>
+                    <div class="habit-name">3. Распределение Ресурсов</div>
+                    <div class="habit-quote">"Каждый шаг должен быть просчитан экономически." — Л. Ягами</div>
+                    <div class="habit-tip"><b>Совет Лайта:</b> Деньги — это топливо для независимости. Любой полученный доход сразу делай управляемым: фиксируй его в таблице и делай жесткий взнос в копилку целей. Никаких спонтанных трат.</div>
+                </div>
+                <div class="action-area">
+                    <span class="count-tag" id="badge-finance">0 раз</span>
+                    <button class="btn-trigger" onclick="track('finance', 15)">+15 XP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК 3: ОБЩЕНИЕ И ВЛИЯНИЕ -->
+        <div class="column-card social">
+            <div class="column-header" style="color: var(--crimson-red);">👁️ Влияние</div>
+            
+            <!-- Привычка 7 -->
+            <div class="habit-block">
+                <div>
+                    <div class="habit-name">1. Холодная Калибровка</div>
+                    <div class="habit-quote">"Люди постоянно выдают себя. Смотри на детали." — П. Джейн</div>
+                    <div class="habit-tip"><b>Совет Джейна:</b> При встрече или в беседе отметь про себя 3 вещи: обувь собеседника, микрореакцию глаз на твои слова и то, как он держит руки. Это покажет его реальный уровень уверенности и скрытые эмоции.</div>
+                </div>
+                <div class="action-area">
+                    <span class="count-tag" id="badge-calibration">0 раз</span>
+                    <button class="btn-trigger" onclick="track('calibration', 15)">+15 XP</button>
+                </div>
+            </div>
+
+            <!-- Привычка 8 -->
+            <div class="habit-block">
+                <div>
+                    <div class="habit-name">2. Стратегическое Слушание</div>
+                    <div class="habit-quote">"Тот, кто говорит, тратит ресурсы. Тот, кто слушает, собирает их."</div>
+                    <div class="habit-tip"><b>Совет Лайта:</b> Позволь собеседнику доминировать в разговоре и говорить больше. Внимательно собирай информацию о его слабостях, триггерах и желаниях. Используй тактические паузы в 2-3 секунды перед ответом.</div>
+                </div>
+                <div class="action-area">
+                    <span class="count-tag" id="badge-listening">0 раз</span>
+                    <button class="btn-trigger" onclick="track('listening', 15)">+15 XP</button>
+                </div>
+            </div>
+
+            <!-- Привычка 9 -->
+            <div class="habit-block">
+                <div>
+                    <div class="habit-name">3. Управление Эмоциями</div>
+                    <div class="habit-quote">"Гнев делает тебя предсказуемым. Будь спокоен." — П. Джейн</div>
+                    <div class="habit-tip"><b>Совет Джейна:</b> Если тебя провоцируют, спорят или пытаются задеть — отвечай вежливой улыбкой или полным хладнокровием. Тот, кто сохраняет ледяное спокойствие, забирает контроль над ситуацией.</div>
+                </div>
+                <div class="action-area">
+                    <span class="count-tag" id="badge-emotions">0 раз</span>
+                    <button class="btn-trigger" onclick="track('emotions', 15)">+15 XP</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Инициализация структуры данных
+    const initialConfig = {
+        xp: 0,
+        counters: {
+            isolation: 0, memory: 0, errors: 0,
+            hardskills: 0, secrecy: 0, finance: 0,
+            calibration: 0, listening: 0, emotions: 0
+        }
+    };
+
+    let data = JSON.parse(localStorage.getItem('ultimate_mind_data')) || initialConfig;
+
+    function saveState() {
+        localStorage.setItem('ultimate_mind_data', JSON.stringify(data));
+    }
+
+    function renderUI() {
+        document.getElementById('xp-display').innerText = `${data.xp} XP`;
+        
+        // Обновление счетчиков на кнопках/плашках
+        for (let key in data.counters) {
+            const el = document.getElementById(`badge-${key}`);
+            if (el) el.innerText = `${data.counters[key]} раз`;
+        }
+
+        // Динамические звания на основе XP
+        let rank = "Новичок (Аналитик)";
+        let x = data.xp;
+        
+        if (x >= 1000) rank = "L (Высший разум)";
+        else if (x >= 650) rank = "Кира (Бог Нового Мира)";
+        else if (x >= 400) rank = "Консультант КБР (Патрик Джейн)";
+        else if (x >= 200) rank = "Главный Инспектор";
+        else if (x >= 75) rank = "Тактический Стратег";
+
+        document.getElementById('rank-display').innerText = rank;
+    }
+
+    function track(key, xpPoints) {
+        if (data.counters[key] !== undefined) {
+            data.counters[key]++;
+            data.xp += xpPoints;
+            saveState();
+            renderUI();
+        }
+    }
+
+    // Первичный запуск
+    renderUI();
+</script>
+
+</body>
+</html>
